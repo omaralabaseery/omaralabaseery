@@ -859,11 +859,6 @@
       activeSkillCategory = t.dataset.cat;
       $$('#skillFilters .skill-filter').forEach((b) => {
         b.classList.toggle('active', b === t);
-        if (b === t && b.dataset.cat !== 'all') {
-          b.style.background = GRADIENTS[SKILL_CATEGORY_GRAD[b.dataset.cat]];
-        } else {
-          b.style.background = '';
-        }
       });
       renderSkills();
     });
@@ -1111,7 +1106,6 @@
     });
 
     $$('#projectsGrid .project-card').forEach(observeReveal);
-    initTilt('.project-card');
   }
 
   // ------------------------------------------------------------
@@ -1671,7 +1665,7 @@
     const html = document.documentElement;
     const btn = $('#themeToggle');
     const saved = localStorage.getItem('omar-theme');
-    const initial = saved || 'dark';
+    const initial = saved || 'light';
     if (initial === 'light') html.setAttribute('data-theme', 'light');
     btn?.addEventListener('click', () => {
       const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';

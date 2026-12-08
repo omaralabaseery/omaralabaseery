@@ -37,7 +37,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon-om.svg" />
   <link rel="alternate icon" type="image/svg+xml" href="favicon-om.svg" />
   <link rel="apple-touch-icon" href="favicon-om.svg" />
-  <meta name="theme-color" content="#0a0a1a" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-title" content="Omar Mohamed" />
 
   <!-- Structured data: Person + Website -->
@@ -138,25 +139,12 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=optional" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>try{if((localStorage.getItem('omar-theme')||'light')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Aurora Background -->
-  <div class="aurora">
-    <div class="aurora-blob aurora-blob-1"></div>
-    <div class="aurora-blob aurora-blob-2"></div>
-    <div class="aurora-blob aurora-blob-3"></div>
-    <div class="aurora-scanlines"></div>
-    <div class="aurora-vignette"></div>
-  </div>
-
-  <!-- Particles Canvas -->
-  <canvas id="particles"></canvas>
-
-  <!-- Mouse Glow -->
-  <div class="mouse-glow" id="mouseGlow"></div>
 
   <!-- Navigation -->
   <nav class="nav" id="nav">
@@ -211,30 +199,6 @@
 
     <!-- ========== HERO ========== -->
     <section id="home" class="hero">
-      <div class="hero-grid"></div>
-      <div class="hero-orb hero-orb-1"></div>
-      <div class="hero-orb hero-orb-2"></div>
-
-      <!-- Neon Tunnel: pulsing concentric rings -->
-      <div class="neon-tunnel">
-        <div class="neon-ring" style="--i:0"></div>
-        <div class="neon-ring" style="--i:1"></div>
-        <div class="neon-ring" style="--i:2"></div>
-        <div class="neon-ring" style="--i:3"></div>
-        <div class="neon-ring" style="--i:4"></div>
-        <div class="neon-ring" style="--i:5"></div>
-      </div>
-
-      <!-- Wireframe Globe -->
-      <div class="globe-stage">
-        <div class="globe-halo"></div>
-        <div class="globe" id="globe">
-          <!-- latitude/longitude rings injected by JS -->
-          <div class="globe-equator"></div>
-        </div>
-        <div class="globe-orbit globe-orbit-1"><div class="globe-orbit-dot"></div></div>
-        <div class="globe-orbit globe-orbit-2"><div class="globe-orbit-dot"></div></div>
-      </div>
 
       <div class="hero-inner">
         <div class="hero-pill animate-up" data-i18n="hero.pill">💼 Backend Developer • AI Engineer • Data Engineer • CTO</div>
@@ -546,41 +510,6 @@
           <!-- skill cards injected -->
         </div>
 
-        <!-- Interactive 3D Skills Cube -->
-        <div class="skills-cube-stage" id="skillsCubeStage">
-          <div class="skills-cube-halo"></div>
-
-          <!-- 6 orbiting skill chips -->
-          <div class="orbit-chip" style="--i:0">
-            <div class="orbit-chip-inner">Java</div>
-          </div>
-          <div class="orbit-chip" style="--i:1">
-            <div class="orbit-chip-inner">AWS</div>
-          </div>
-          <div class="orbit-chip" style="--i:2">
-            <div class="orbit-chip-inner">Docker</div>
-          </div>
-          <div class="orbit-chip" style="--i:3">
-            <div class="orbit-chip-inner">AI</div>
-          </div>
-          <div class="orbit-chip" style="--i:4">
-            <div class="orbit-chip-inner">Spring</div>
-          </div>
-          <div class="orbit-chip" style="--i:5">
-            <div class="orbit-chip-inner">n8n</div>
-          </div>
-
-          <div class="skills-cube" id="skillsCube">
-            <div class="cube-face cube-front"   style="--c:#00d4ff">Backend</div>
-            <div class="cube-face cube-back"    style="--c:#7c3aed">AI</div>
-            <div class="cube-face cube-right"   style="--c:#10b981">Cloud</div>
-            <div class="cube-face cube-left"    style="--c:#f97316">DevOps</div>
-            <div class="cube-face cube-top"     style="--c:#ec4899">Frontend</div>
-            <div class="cube-face cube-bottom"  style="--c:#eab308">Database</div>
-          </div>
-
-          <div class="skills-cube-hint">🖱️ Move mouse to rotate</div>
-        </div>
       </div>
     </section>
 
