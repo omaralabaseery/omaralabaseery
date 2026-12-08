@@ -25,13 +25,24 @@
 
   const EXPERIENCES = [
     {
+      title: 'Senior Backend Developer (Java / Spring Boot)',
+      company: 'Diyar United Company',
+      location: 'Kuwait',
+      period: 'Oct 2026 – Present',
+      icon: 'code',
+      logo: 'diyar',
+      description: 'Developing and maintaining enterprise-level backend systems at a leading regional ICT & enterprise technology solutions provider. Working within large cross-functional teams (Backend, Frontend, QA, DevOps, technical leads) and applying Java, Spring Boot, RESTful APIs, and Microservices Architecture to deliver scalable, secure, and maintainable solutions. Following structured enterprise coding standards, coordinating with multiple teams on system integration, and contributing engineering and project-management experience to technical decisions.',
+      technologies: ['Java', 'Spring Boot', 'REST APIs', 'Microservices', 'Enterprise Systems', 'System Integration'],
+      gradient: 'cyan-blue',
+    },
+    {
       title: 'AI Engineer (Automation integrated with Backend)',
       company: 'Jameia.com',
       location: 'Kuwait',
-      period: 'Feb 2025 – Present',
+      period: 'Feb 2026 – Jul 2026',
       icon: 'cpu',
       logo: 'jameia',
-      description: 'Designing and developing AI-driven automation workflows integrated with backend systems to optimize business operations. Building scalable backend services with Java and Spring Boot, orchestrating workflows in n8n (notifications, approvals, process management), and deploying AI agents for repetitive business tasks, customer interactions, and operational processes. Managing authentication, role-based access control, AWS deployment, Docker, CI/CD, and database optimization with SQL and Flyway.',
+      description: 'Designed and developed AI-driven automation workflows integrated with backend systems to optimize business operations. Built scalable backend services with Java and Spring Boot, orchestrated workflows in n8n (notifications, approvals, process management), and deployed AI agents for repetitive business tasks, customer interactions, and operational processes. Managed authentication, role-based access control, AWS deployment, Docker, CI/CD, and database optimization with SQL and Flyway.',
       technologies: ['AI Agents', 'n8n', 'Java', 'Spring Boot', 'AWS', 'Docker', 'CI/CD', 'REST APIs', 'Flyway'],
       gradient: 'fuchsia-violet',
     },
@@ -108,6 +119,7 @@
   // `image: 'logos/<name>.png'` field to the entry below.
   // Without `image`, a clean text badge is shown (no network request).
   const LOGOS = {
+    diyar:     { text: 'DU',   bg: 'linear-gradient(135deg,#0f172a,#334155)', fg: '#fff' },
     jameia:    { text: 'JM',   bg: 'linear-gradient(135deg,#f97316,#ef4444)', fg: '#fff' },
     dyar:      { text: 'DH',   bg: 'linear-gradient(135deg,#0f766e,#14b8a6)', fg: '#fff' },
     arrc:      { text: 'AR',   bg: 'linear-gradient(135deg,#1e3a8a,#3b82f6)', fg: '#fff' },
@@ -219,7 +231,9 @@
       'nav.contact': 'Contact',
       'nav.download_cv': 'Download CV',
 
-      'hero.pill': '💼 Backend Developer • AI Engineer • Data Engineer • CTO',
+      'hero.pill': 'Backend Developer · AI Engineer · Data Engineer',
+      'hero.now': 'Currently Senior Backend Developer at Diyar United Company, Kuwait',
+      'footer.top': 'Back to top',
       'services.title': 'Services I Offer',
       'services.desc': 'From backend systems and data pipelines to AI agents and intelligent automation — pick the engagement that fits your project.',
 
@@ -296,7 +310,9 @@
       'nav.contact': 'تواصل',
       'nav.download_cv': 'تحميل السيرة',
 
-      'hero.pill': '💼 Backend Developer • AI Engineer • Data Engineer • CTO',
+      'hero.pill': 'Backend Developer · AI Engineer · Data Engineer',
+      'hero.now': 'حالياً Senior Backend Developer في Diyar United Company، الكويت',
+      'footer.top': 'للأعلى',
       'services.title': 'الخدمات اللي بقدمها',
       'services.desc': 'من أنظمة الـ Backend وخطوط بيانات Data Engineering لحد الـ AI Agents والأتمتة الذكية — اختار الخدمة اللي تناسب مشروعك.',
 
@@ -812,7 +828,7 @@
                 <p class="timeline-company">${exp.company} • ${exp.location}</p>
               </div>
             </div>
-            <p class="timeline-period">${exp.period}</p>
+            <p class="timeline-period">${exp.period}${/Present/.test(exp.period) ? ' <span class="timeline-now">Current</span>' : ''}</p>
             <p class="timeline-desc">${exp.description}</p>
             <div class="timeline-techs">
               ${exp.technologies.map((t) => `<span class="timeline-tech">${t}</span>`).join('')}
@@ -1400,8 +1416,8 @@
     }
     if (u.includes('experience') || input.includes('خبرة') || u.includes('background')) {
       return en
-        ? "Omar's career so far:\n\n💼 CTO — Dyar Hajer Consultants, KSA (Aug 2025 – Present)\n💼 Senior SWE / PM — Dyar Hajer (Jul 2025 – Present)\n💼 Software Engineer — ARRC, Cairo (May 2024 – Jun 2025)\n💼 IT Support Engineer — ARRC, Cairo (May 2024 – Jun 2025)\n💼 Backend Developer — Infantry House, Egypt (Apr – May 2024)\n💼 Backend Developer (Freelance) — Remote (Aug – Sep 2023)\n\nWhich role would you like to know more about?"
-        : "خبرة عمر:\n\n💼 CTO — Dyar Hajer Consultants، السعودية (أغسطس 2025 – حالياً)\n💼 Senior Software Engineer / PM — Dyar Hajer (يوليو 2025 – حالياً)\n💼 Software Engineer — ARRC، القاهرة (مايو 2024 – يونيو 2025)\n💼 IT Support Engineer — ARRC، القاهرة (مايو 2024 – يونيو 2025)\n💼 Backend Developer — Infantry House، مصر (أبريل – مايو 2024)\n💼 Backend Developer (Freelance) — عن بُعد (أغسطس – سبتمبر 2023)";
+        ? "Omar's career so far:\n\n💼 Senior Backend Developer — Diyar United Company, Kuwait (Oct 2026 – Present)\n💼 AI Engineer — Jameia.com, Kuwait (Feb 2026 – Jul 2026)\n💼 CTO — Dyar Hajer Consultants, KSA (Aug 2025 – Apr 2026)\n💼 Senior SWE / PM — Dyar Hajer (Jul 2025 – Present)\n💼 Software Engineer — ARRC, Cairo (May 2024 – Jun 2025)\n💼 IT Support Engineer — ARRC, Cairo (May 2024 – Jun 2025)\n💼 Backend Developer — Infantry House, Egypt (Apr – May 2024)\n💼 Backend Developer (Freelance) — Remote (Aug – Sep 2023)\n\nWhich role would you like to know more about?"
+        : "خبرة عمر:\n\n💼 Senior Backend Developer — Diyar United Company، الكويت (أكتوبر 2026 – حالياً)\n💼 AI Engineer — Jameia.com، الكويت (فبراير 2026 – يوليو 2026)\n💼 CTO — Dyar Hajer Consultants، السعودية (أغسطس 2025 – أبريل 2026)\n💼 Senior Software Engineer / PM — Dyar Hajer (يوليو 2025 – حالياً)\n💼 Software Engineer — ARRC، القاهرة (مايو 2024 – يونيو 2025)\n💼 IT Support Engineer — ARRC، القاهرة (مايو 2024 – يونيو 2025)\n💼 Backend Developer — Infantry House، مصر (أبريل – مايو 2024)\n💼 Backend Developer (Freelance) — عن بُعد (أغسطس – سبتمبر 2023)";
     }
     if (u.includes('skill') || input.includes('مهارات') || u.includes('tech stack') || u.includes('stack')) {
       return en
@@ -1588,6 +1604,24 @@
   }
 
   // ------------------------------------------------------------
+  // SCROLL SPY — highlight the nav link of the section in view
+  // ------------------------------------------------------------
+
+  function initScrollSpy() {
+    const links = $$('.nav-links a[href^="#"]');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) => a.classList.remove('active'));
+        byId.get(entry.target.id)?.classList.add('active');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  // ------------------------------------------------------------
   // WIREFRAME GLOBE — inject latitude / longitude rings
   // ------------------------------------------------------------
 
@@ -1718,6 +1752,7 @@
     initMouseGlow();
     initNav();
     initSmoothScroll();
+    initScrollSpy();
     initReveal();
     initCounters();
     initGlobe();
